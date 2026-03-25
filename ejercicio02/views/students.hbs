@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Estudiantes</title>
+    <style>
+        table { border-collapse: collapse; width: 50%; }
+        th, td { border: 1px solid black; padding: 8px; text-align: left; }
+        .destacado { background-color: #90EE90; font-weight: bold; }
+        .normal { background-color: #FFCCCB; }
+    </style>
+</head>
+<body>
+    <h1>Lista de Estudiantes</h1>
+    <table>
+        <tr>
+            <th>Nombre</th>
+            <th>Nota</th>
+            <th>Estado</th>
+        </tr>
+        {{#each students}}
+        <tr class="{{#if (gte this.grade 15)}}destacado{{else}}normal{{/if}}">
+            <td>{{this.name}}</td>
+            <td>{{this.grade}}</td>
+            <td>
+                {{#if (gte this.grade 15)}}
+                    ✅ Aprobado (Destacado)
+                {{else}}
+                    ❌ En proceso
+                {{/if}}
+            </td>
+        </tr>
+        {{/each}}
+    </table>
+</body>
+</html>
